@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentist Premier League - Auction Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦷 Dentist Premier League Auction</h1>
+            <p>Interactive Player Auction System</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="switchTab('auction')">Live Auction</button>
+            <button class="tab-btn" onclick="switchTab('teams')">Teams Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('players')">Available Players</button>
+            <button class="tab-btn" onclick="switchTab('admin')">Admin Panel</button>
+        </nav>
+
+        <!-- AUCTION TAB -->
+        <div id="auction" class="tab-content active">
+            <div class="auction-container">
+                <div class="current-player">
+                    <h2>Current Player</h2>
+                    <div class="player-card">
+                        <div class="player-info">
+                            <h3 id="playerName">-</h3>
+                            <p><strong>Role:</strong> <span id="playerRole">-</span></p>
+                            <p><strong>Playing Style:</strong> <span id="playerType">-</span></p>
+
+                            <p><strong>Gender:</strong> <span id="playerGender">-</span></p>
+                            <p><strong>Base Price:</strong> ₹<span id="basePrice">50,000</span></p>
+                            <p><strong>Status:</strong> <span id="playerStatus" class="status">Available</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bidding-section">
+                    <h2>Bidding</h2>
+                    <div class="current-bid">
+                        <p>Current Highest Bid</p>
+                        <h3>₹<span id="highestBid">50,000</span></h3>
+                        <p id="highestBidder">-</p>
+                    </div>
+
+                    <div class="bid-history">
+                        <h3>Recent Bids</h3>
+                        <div id="bidList" class="bid-list">
+                            <p class="empty-msg">No bids yet</p>
+                        </div>
+                    </div>
+
+                    <div class="bid-controls">
+                        <select id="teamSelect" class="input-field">
+                            <option value="">Select Team</option>
+                        </select>
+                        <input type="number" id="bidAmount" class="input-field" placeholder="Enter bid amount" min="50000" step="1000">
+                        <button onclick="placeBid()" class="btn btn-primary">Place Bid</button>
+                        <button onclick="endAuction()" class="btn btn-danger">End Auction</button>
+                    </div>
+                </div>
+
+                <div class="auction-stats">
+                    <h2>Auction Stats</h2>
+                    <p>Players Sold: <strong id="soldCount">0</strong>/56</p>
+                    <p>Players Remaining: <strong id="remainingCount">56</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEAMS TAB -->
+<div id="teams" class="tab-content">
+    <h2>Teams Dashboard</h2>
+
+    <div style="margin-bottom:15px;">
+        <button class="btn btn-success" onclick="addTeam()">Add Team</button>
+    </div>
+
+    <div class="teams-grid" id="teamsGrid">
+        </div>
+</div>        
+
+        <!-- PLAYERS TAB -->
+        <div id="players" class="tab-content">
+            <h2>Available Players</h2>
+            <div class="players-filter">
+                <button class="filter-btn active" onclick="filterPlayers('all')">All</button>
+                <button class="filter-btn" onclick="filterPlayers('male')">Male</button>
+                <button class="filter-btn" onclick="filterPlayers('female')">Female</button>
+            </div>
+            <div class="players-grid" id="playersGrid">
+                <!-- Players will be populated here -->
+            </div>
+        </div>
+
+        <!-- ADMIN TAB -->
+        <div id="admin" class="tab-content">
+            <h2>Admin Panel</h2>
+            <div class="admin-controls">
+                <button onclick="initializeAuction()" class="btn btn-primary">Initialize Auction</button>
+                <button onclick="resetAuction()" class="btn btn-warning">Reset All</button>
+                <button onclick="exportData()" class="btn btn-success">Export Data</button>
+            </div>
+            <div class="admin-log" id="adminLog">
+                <h3>Auction Log</h3>
+                <div id="logList" class="log-list"></div>
+                <div class="auction-log">
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <img src="logo.png" class="dashboard-logo" alt="Logo">
+
+    
+</body>
+</html>

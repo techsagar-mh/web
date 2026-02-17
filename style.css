@@ -1,0 +1,322 @@
+/* ------------------------------
+   Global Styles
+------------------------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    min-height: 100vh;
+
+    
+}
+
+.container {
+    width: 95%;
+    max-width: 1300px;
+    margin: 20px auto;
+}
+
+/* ------------------------------
+   Header
+------------------------------ */
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* ------------------------------
+   Tabs
+------------------------------ */
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: #ffffff22;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.tab-btn:hover {
+    background: #ffffff44;
+}
+
+.tab-btn.active {
+    background: #ff9800;
+    color: #000;
+    font-weight: bold;
+}
+
+/* ------------------------------
+   Tab Content
+------------------------------ */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ------------------------------
+   Auction Layout
+------------------------------ */
+
+.auction-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+/* ------------------------------
+   Cards
+------------------------------ */
+
+.player-card,
+.team-card {
+    background: #ffffff15;
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.player-card:hover,
+.team-card:hover {
+    transform: translateY(-5px);
+    background: #ffffff25;
+}
+
+.player-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.status {
+    font-weight: bold;
+    color: #4caf50;
+}
+
+/* ------------------------------
+   Bidding Section
+------------------------------ */
+
+.current-bid {
+    background: #00000040;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.current-bid h3 {
+    font-size: 26px;
+    margin: 8px 0;
+    color: #ffeb3b;
+}
+
+.bid-history {
+    margin-bottom: 15px;
+}
+
+.bid-list {
+    max-height: 150px;
+    overflow-y: auto;
+    background: #00000030;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.empty-msg {
+    opacity: 0.7;
+}
+
+/* ------------------------------
+   Controls
+------------------------------ */
+
+.bid-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-field {
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* ------------------------------
+   Buttons
+------------------------------ */
+
+.btn {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #43a047;
+}
+
+.btn-danger {
+    background: #f44336;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #e53935;
+}
+
+.btn-warning {
+    background: #ff9800;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #fb8c00;
+}
+
+.btn-success {
+    background: #00c853;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #00b248;
+}
+
+/* ------------------------------
+   Teams Grid
+------------------------------ */
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* ------------------------------
+   Players Grid
+------------------------------ */
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* ------------------------------
+   Filter Buttons
+------------------------------ */
+
+.players-filter {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #ffffff22;
+    color: white;
+    transition: 0.3s;
+}
+
+.filter-btn.active {
+    background: #ffeb3b;
+    color: #000;
+    font-weight: bold;
+}
+
+.filter-btn:hover {
+    background: #ffffff44;
+}
+
+/* ------------------------------
+   Admin Log
+------------------------------ */
+
+.admin-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.log-list {
+    max-height: 250px;
+    overflow-y: auto;
+    background: #00000030;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.8;   /* Adds space between lines */
+}
+
+.dashboard-logo {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 200px;
+    opacity: 0.9;
+    z-index: 999;
+    transition: 0.3s;
+}
+
+.dashboard-logo:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+
+/* ------------------------------
+   Responsive
+------------------------------ */
+
+@media (max-width: 900px) {
+    .auction-container {
+        grid-template-columns: 1fr;
+    }
+}
